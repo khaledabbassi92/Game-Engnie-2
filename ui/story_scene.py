@@ -126,16 +126,7 @@ class StoryScene(Scene):
         self.presence_timer -= dt
         self.apparition = max(0.0, self.apparition - dt)
         if self.presence_timer <= 0 and self.story.demon_level(self.state) >= 2:
-            if self.apparition > 0:
-            ghost = pygame.Surface((W, H), pygame.SRCALPHA)
-            alpha = int(115 * min(1.0, self.apparition * 1.5))
-            x = W - 250 if int(self.time * 2) % 2 else 170
-            pygame.draw.ellipse(ghost, (0, 0, 0, alpha), (x, 105, 92, 170))
-            pygame.draw.polygon(ghost, (0, 0, 0, alpha), [(x + 8, 250), (x + 85, 250), (x + 120, 590), (x - 30, 590)])
-            pygame.draw.circle(ghost, (115, 10, 10, alpha), (x + 30, 170), 4)
-            pygame.draw.circle(ghost, (115, 10, 10, alpha), (x + 61, 170), 4)
-            surface.blit(ghost, (0, 0))
-        threat = self.story.demon_level(self.state)
+            threat = self.story.demon_level(self.state)
             self.presence_timer = random.uniform(17.0, 34.0) / max(1.0, threat * 0.45)
             self.apparition = random.uniform(0.45, 1.1) if threat >= 3 else 0.0
             self.game.audio.play(random.choice(["footsteps", "whisper", "creak"]), 0.55)
@@ -173,6 +164,15 @@ class StoryScene(Scene):
     def draw(self, surface):
         scene = self.story.current(self.state)
         surface.blit(self._background(scene), (0, 0))
+        if self.apparition > 0:
+            ghost = pygame.Surface((W, H), pygame.SRCALPHA)
+            alpha = int(115 * min(1.0, self.apparition * 1.5))
+            x = W - 250 if int(self.time * 2) % 2 else 170
+            pygame.draw.ellipse(ghost, (0, 0, 0, alpha), (x, 105, 92, 170))
+            pygame.draw.polygon(ghost, (0, 0, 0, alpha), [(x + 8, 250), (x + 85, 250), (x + 120, 590), (x - 30, 590)])
+            pygame.draw.circle(ghost, (115, 10, 10, alpha), (x + 30, 170), 4)
+            pygame.draw.circle(ghost, (115, 10, 10, alpha), (x + 61, 170), 4)
+            surface.blit(ghost, (0, 0))
         character = scene.get("character")
         if character:
             path = ASSETS_DIR / "stories" / self.story.data.get("id", "story") / character
