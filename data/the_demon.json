@@ -794,6 +794,13 @@
           "flags": [
             "attacked_demon"
           ]
+        },
+        {
+          "text": "Refuse the demon and descend into the dark.",
+          "goto": "finale",
+          "flags": [
+            "refused_offer"
+          ]
         }
       ]
     },
@@ -836,6 +843,13 @@
           "goto": "ending_escape",
           "show_if": {
             "has_flag": "ledger_offered"
+          }
+        },
+        {
+          "text": "Refuse every bargain and run.",
+          "goto": "ending_escape",
+          "show_if": {
+            "has_flag": "refused_offer"
           }
         }
       ]

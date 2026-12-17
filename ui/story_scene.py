@@ -80,9 +80,9 @@ class StoryScene(Scene):
         count = len(choices)
         if not count:
             return []
-        height = 48
-        top = 510 + max(0, (190 - count * height) // 2)
-        return [pygame.Rect(235, top + i * 55, 810, height) for i in range(count)]
+        height = 46
+        top = 505 + max(0, (200 - count * 50) // 2)
+        return [pygame.Rect(235, top + i * 50, 810, height) for i in range(count)]
 
     def handle_event(self, event):
         choices = self.story.available_choices(self.state)
