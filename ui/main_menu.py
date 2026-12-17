@@ -36,14 +36,14 @@ class MainMenu(Scene):
 
     # ---------------------------------------------------------------- actions
     def _new_game(self):
-        from ui.story_placeholder import StoryPlaceholder
-        self.game.audio.fade_out_all(1800)
-        self.game.scenes.change(lambda: StoryPlaceholder(self.game), out=1.4, inn=1.2, glitch=True)
+        from ui.story_scene import StoryScene
+        self.game.audio.fade_out_all(900)
+        self.game.scenes.change(lambda: StoryScene(self.game), out=1.0, inn=1.2, glitch=True)
 
     def _continue(self):
-        from ui.story_placeholder import StoryPlaceholder
-        self.game.audio.fade_out_all(1800)
-        self.game.scenes.change(lambda: StoryPlaceholder(self.game, loaded=True), out=1.4, inn=1.2)
+        from ui.story_scene import StoryScene
+        self.game.audio.fade_out_all(900)
+        self.game.scenes.change(lambda: StoryScene(self.game, loaded=True), out=1.0, inn=1.2)
 
     def _settings(self):
         from ui.settings_menu import SettingsMenu
