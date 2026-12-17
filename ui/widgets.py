@@ -40,6 +40,17 @@ class MenuButton:
         else:
             self.jx = 0
 
+    # Keep the same input interface as settings rows. Buttons do not need
+    # drag handling, but SettingsMenu dispatches these events to every item.
+    def mouse_motion(self, pos):
+        return None
+
+    def mouse_down(self, pos):
+        return False
+
+    def mouse_up(self):
+        return None
+
     def draw(self, surface, intro=1.0):
         if intro <= 0:
             return
