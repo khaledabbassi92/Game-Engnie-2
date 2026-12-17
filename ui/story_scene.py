@@ -23,6 +23,7 @@ class StoryScene(Scene):
         self.time = 0.0
         self.selected = 0
         self.reveal = 0.0
+        self.transition_t = 1.0
         self.backgrounds = {}
         self._ambience = None
         self.presence_timer = 14.0
@@ -68,7 +69,7 @@ class StoryScene(Scene):
         except StoryError:
             self.game.audio.play("deny")
             return
-        self.selected, self.time, self.reveal = 0, 0.0, 0.0
+        self.selected, self.time, self.reveal, self.transition_t = 0, 0.0, 0.0, 0.0
         self._ambience = None
         self._sync_audio()
         if scene.get("jumpscare"):
@@ -118,6 +119,7 @@ class StoryScene(Scene):
     def update(self, dt):
         self.time += dt
         self.reveal = min(1.0, self.reveal + dt * 1.8)
+        self.transition_t = min(0.8, self.transition_t + dt)
         if self.story.current(self.state).get("threat_tick"):
             value = self.state["variables"].get("demon", 1)
             self.state["variables"]["demon"] = min(5, value + dt * 0.02)
@@ -241,3 +243,7 @@ class StoryScene(Scene):
         if self.state["inventory"]:
             inventory = "CARRYING: " + "  /  ".join(self.state["inventory"])
             surface.blit(self.small.render(inventory[:130], True, (165, 145, 125)), (52, H - 25))
+        if self.transition_t < 0.8:
+            veil = pygame.Surface((W, H), pygame.SRCALPHA)
+            veil.fill((0, 0, 0, int(145 * math.sin(math.pi * self.transition_t / 0.8))))
+            surface.blit(veil, (0, 0))
